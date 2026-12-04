@@ -1,6 +1,7 @@
 /// <reference types="cypress" />
 import LoginPage from "../../support/pages/LoginPage";
 import DashboardPage from "../../support/pages/DashboardPage";
+
 describe('Validar Login - Acesso',()=>{
 
     const loginPage = new LoginPage()
@@ -10,7 +11,15 @@ describe('Validar Login - Acesso',()=>{
         cy.visit('/')
     })
     it("Acessar com credenciais válidas", () =>{
-        cy.login('admin@stockflow.com','123456');
+        cy.fixture('credenciais').then((usuario) => {
+        
+            loginPage.preencherCampoEmail(usuario.email)
+            loginPage.preencherCampoSenha(usuario.senha)
+            loginPage.clicarNoBotaoEntrar()
+            cy.get('[data-cy="top-user-name"]')
+                .should('be.visible')
+                .and('have.text', 'Administrador')
+        })
         dashboardPage.validarExibicaoDashboard()
 
     }) 

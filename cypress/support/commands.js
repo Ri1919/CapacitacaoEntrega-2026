@@ -16,6 +16,7 @@ Cypress.Commands.add('login', (email, senha) => {
     loginPage.preencherCampoEmail(email)
     loginPage.preencherCampoSenha(senha)
     loginPage.clicarNoBotaoEntrar()
+   
   })
 //
 //

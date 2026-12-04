@@ -1,12 +1,23 @@
 class DashboardPage {
     
     elementos = {
-        campoEmail: '[data-cy="login-email"]',
-        campoSenha: '[data-cy="login-password"]',
-        botaoEntrar: 'button[data-cy="login-submit"]'
+        areaDashboard: "#page-dashboard",
+        botaoNovoProduto: '[data-cy="nav-new-product"]',
+        botaoConsultarEstoque: '[data-cy="nav-inventory"]'
     }
 
     validarExibicaoDashboard(){
-        cy.get("#page-dashboard").should("be.visible")
+        cy.get(this.elementos.areaDashboard).should("be.visible")
     }
+
+    clicarBotaoNovoProduto(){
+        cy.get(this.elementos.botaoNovoProduto).click();
+    }
+
+    clicarConsultarEstoque() {
+        cy.get(this.elementos.botaoConsultarEstoque)
+            .click();
+    }
+
+
 } export default DashboardPage
